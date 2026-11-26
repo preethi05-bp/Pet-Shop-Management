@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<style>
+
+/* Container */
+.col-md-6 {
+    background: #aeee5b;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    margin-left: 350px;
+}
+
+/* Headings */
+h3 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/* Forms and inputs */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"],
+input[type="password"],
+button {
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+}
+
+/* Buttons */
+button {
+    background: #667eea;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #764ba2;
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+}
+
+/* Links */
+a {
+    color: #667eea;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #764ba2;
+}
+
+/* Bottom section */
+.border-top {
+    border-top: 1px solid #ddd;
+    padding-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.text-muted {
+    color: #666;
+}
+
+</style>
+    <div class="col-md-6">
+        <form method="POST">
+            {% csrf_token %}
+            <h3>Login</h3>
+            <hr>
+            {{ form|crispy }}
+            <div class="form-group">
+                <button class="btn btn-primary mt-3 w-100" type="submit">Submit</button>
+            </div>
+            <div class="mt-2 mb-2">
+                <small class="">
+                    <a class="text-decoration-none text-danger" href="{% url 'accounts:password_reset' %}">Forgot Password?</a>
+                </small>
+            </div>
+        </form>
+        <div class="border-top pt-3">
+            <small class="text-muted">
+                New Here? <a class="text-decoration-none" href="{% url 'accounts:user_register' %}">Create account</a>
+            </small>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+/* Cart container */
+.col-md-8 {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+th {
+    background: #667eea;
+    color: #b19707;
+    padding: 1rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f8f8f8;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #28a745;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.text-danger {
+    color: #dc3545;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.text-danger:hover {
+    color: #c82333;
+}
+
+/* Total price */
+h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+/* Empty cart message */
+.text-center {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.text-primary {
+    font-weight: 600;
+}
+
+.text-primary:hover {
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    th, td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+    .btn-success {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    h4 {
+        font-size: 1.3rem;
+    }
+}
+
+</style>
+<div class="col-md-2"></div>
+{% if cart_count != 0 %}
+<div class="col-md-8 border rounded p-3">
+<table class="table table-striped ">
+    <thead class="text-muted">
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">product</th>
+        <th scope="col">price</th>
+        <th scope="col">quantity</th>
+        <th scope="col">total price</th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    {% for item in cart %}
+    <tbody>
+      <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td><a class="text-decoration-none" href="{{ item.product.get_absolute_url }}">{{ item.product.title }}</a></td>
+        <td>${{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.total_price }}</td>
+        <td><a class="text-danger text-decoration-none" href="{% url 'cart:remove_from_cart' item.product.id %}">remove</a></td>
+      </tr>
+    </tbody>
+    {% endfor %}
+</table>
+<hr>
+<a href="{% url 'orders:create_order' %}" style="float: right;" class="btn btn-success mt-1">Checkout</a>
+<h4 class="mt-4"><span class="text-muted">Total:</span> ${{ cart.get_total_price }}</h4>
+</div>
+{% else %}
+<div class="col-md-8 mt-5 pt-5 text-center">
+  <br>
+  <h3 class="text-muted text-capitalize">cart is empty..!</h3>
+  <a href="/" class="text-primary text-decoration-none">Back</a>
+</div>
+{% endif %}
+<div class="col-md-2"></div>
+
+{% endblock %}
